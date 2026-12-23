@@ -1,0 +1,20 @@
+/* PARTSWAP GP page shell: one centred 16:9 canvas, no network, no fonts. */
+* { box-sizing: border-box; }
+html, body { margin: 0; padding: 0; background: #10131f; }
+body {
+  min-height: 100vh; display: grid; place-items: center;
+  font-family: "Trebuchet MS", "Segoe UI", system-ui, sans-serif; color: #eef2ff;
+  background: radial-gradient(1200px 700px at 50% 30%, #232a4a 0%, #10131f 70%);
+}
+#stage { width: min(1280px, 100vw); padding: 10px; }
+#game {
+  display: block; width: 100%; height: auto; aspect-ratio: 16 / 9;
+  border-radius: 14px; box-shadow: 0 24px 70px rgba(0,0,0,.55), 0 0 0 3px #2c3560;
+  background: #79b657; cursor: pointer;
+}
+#fallback { text-align: center; opacity: .75; font-size: 14px; margin: 8px 0 0; }
+/* Screenshot mode (?shot=...): canvas fills the frame exactly, 1280x720. */
+body.shot { display: block; background: #10131f; }
+body.shot #stage { width: 1280px; padding: 0; }
+body.shot #game { border-radius: 0; box-shadow: none; }
+body.shot #fallback { display: none; }
